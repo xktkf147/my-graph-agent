@@ -24,6 +24,7 @@ python app.py
 | `agent.py` | LangGraph 에이전트 |
 | `app.py` | 데모 화면 |
 | `evaluate.py` | 확인 문항 10건을 전후 에이전트에 넣기 |
+| `review_check.py` | 피어리뷰에서 지적받은 질문의 답 저장하기 (`review/`) |
 | `data/verdicts.csv` | 답을 읽고 적은 판정 |
 
 문장을 LLM으로 다듬고 싶으면 `OPENAI_API_KEY`를 환경 변수로 두고 `USE_LLM=1`로 실행합니다. 키를 파일에 적어 저장소에 올리지 않습니다.

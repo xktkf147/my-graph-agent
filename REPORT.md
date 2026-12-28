@@ -155,3 +155,19 @@ flowchart TD
 
 - "원래 그래프에는 감독과 배우가 몇 번 함께했는지가 없어서, 
 - 연출과 출연 관계를 세어 WORKED_WITH[워크드 위드/함께 일했다] 관계를 새로 만들었습니다."
+
+## 7. 피어리뷰 반영
+
+[받은 피어리뷰](https://github.com/xktkf147/my-graph-agent/issues/1)의 지적을 고쳤습니다. **고치기 전 코드는 [before-review](https://github.com/xktkf147/my-graph-agent/tree/before-review) 태그**에 그대로 있고, 지적마다 커밋을 나눴습니다.
+
+| 번호 | 질문 | 고치기 전 | 고친 뒤 | 바꾼 코드 |
+|---|---|---|---|---|
+| R1 | 이병헌 감독과 가장 많이 함께한 배우는? | 78명이 동점인데 이름순 5명을 "가장 많이 함께한 사람"이라고 답함 | "하나로 고를 수 없습니다. 78명이 모두 1편으로 같습니다" | [cd1061d](https://github.com/xktkf147/my-graph-agent/commit/cd1061d) |
+| R2 | 봉준호 감독과 함께하지 않은 배우는? | 반대로 가장 많이 함께한 송강호를 답함 | 다룰 수 없는 질문이라고 이유와 함께 답함 | [0d2e9f2](https://github.com/xktkf147/my-graph-agent/commit/0d2e9f2) |
+| R3 | 송강호와 이병헌이 함께한 영화는? | 근거 없음 | 배우로 함께한 영화 2편: 《공동경비구역 JSA》, 《좋은 놈, 나쁜 놈, 이상한 놈》 | [69f06c9](https://github.com/xktkf147/my-graph-agent/commit/69f06c9) |
+| R4 | 송강호랑 제일 많이 작업한 감독은? | 질문을 알아듣지 못함 | 김지운 감독 5편 | [bc28b8a](https://github.com/xktkf147/my-graph-agent/commit/bc28b8a) |
+
+- 전체 답은 `review/before.csv`와 `review/after.csv`에 있습니다. `python review_check.py`로 고친 뒤의 답을 다시 만들 수 있습니다.
+- 폭주 방지: 에이전트가 최대 10단계 안에 끝나도록 `recursion_limit`을 정했습니다.
+- 5번의 확인 문항 10건은 고친 뒤에도 답이 모두 같습니다.
+- 남은 한계: 질문을 여전히 규칙으로 나누므로, 규칙에 없는 다른 말투는 놓칠 수 있습니다.
