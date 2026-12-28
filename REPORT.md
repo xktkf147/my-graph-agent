@@ -158,7 +158,7 @@ flowchart TD
 
 ## 7. 피어리뷰 반영
 
-[받은 피어리뷰](https://github.com/xktkf147/my-graph-agent/issues/1)의 지적을 고쳤습니다. **고치기 전 코드는 [before-review](https://github.com/xktkf147/my-graph-agent/tree/before-review) 태그**에 그대로 있고, 지적마다 커밋을 나눴습니다.
+[받은 피어리뷰](https://github.com/xktkf147/my-graph-agent/issues/1)의 지적을 고쳤습니다. **고치기 전 코드는 [커밋 f18cb5d](https://github.com/xktkf147/my-graph-agent/tree/f18cb5d)**에 그대로 있고, 지적마다 커밋을 나눴습니다.
 
 | 번호 | 질문 | 고치기 전 | 고친 뒤 | 바꾼 코드 |
 |---|---|---|---|---|
