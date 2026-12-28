@@ -84,7 +84,10 @@ def route(s: State):
     q, ppl, films = s["question"], s["people"], s["films"]
     least = re.search(r"(\d+)\s*편\s*이상", q)
     together = re.search(r"함께|콤비|호흡", q)
-    if re.search(r"수상|받은 상|상을 받|무슨 상", q) and (ppl or films):
+    if re.search(r"않은|않는|안 한|못 한|빼고|제외", q):
+        # "함께하지 않은"을 "함께한"으로 읽으면 반대로 답하게 된다
+        intent, need = "negative", []
+    elif re.search(r"수상|받은 상|상을 받|무슨 상", q) and (ppl or films):
         intent, need = "awards", ["WON_AWARD"]
     elif len(ppl) >= 2:
         intent, need = "pair_films", ["DIRECTED", "ACTED_IN"]
@@ -117,6 +120,8 @@ def lookup(s: State):
     F = [key("Film", n) for n in s["films"]]
     if it == "unknown":
         reason = "질문에 나온 이름을 그래프에서 찾지 못했거나, 다룰 수 없는 종류의 질문입니다."
+    elif it == "negative":
+        reason = "'~하지 않은'처럼 없는 관계를 묻는 질문은 다루지 못합니다. 그래프에 없다고 해서 실제로 함께하지 않았다고 말할 수 없기 때문입니다."
     elif miss:
         reason = f"이 그래프의 스키마에는 {', '.join(miss)} 관계가 없습니다."
     elif it in ("top_actors", "top_directors", "top_pairs"):
