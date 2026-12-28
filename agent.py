@@ -83,7 +83,7 @@ def find_start(s: State):
 def route(s: State):
     q, ppl, films = s["question"], s["people"], s["films"]
     least = re.search(r"(\d+)\s*편\s*이상", q)
-    together = re.search(r"함께|콤비|호흡", q)
+    together = re.search(r"함께|콤비|호흡", q) or re.search(r"(작업|같이|일한).*(배우|감독)", q)
     if re.search(r"않은|않는|안 한|못 한|빼고|제외", q):
         # "함께하지 않은"을 "함께한"으로 읽으면 반대로 답하게 된다
         intent, need = "negative", []
@@ -226,7 +226,7 @@ def app():
 
 
 def ask(question, version="after"):
-    return app().invoke({"question": question.strip(), "version": version})
+    return app().invoke({"question": question.strip(), "version": version}, {"recursion_limit": 10})
 
 
 if __name__ == "__main__":
