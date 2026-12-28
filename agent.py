@@ -146,7 +146,12 @@ def lookup(s: State):
                 if v in made:
                     common.add(g.nodes[v]["name"])
                     got += [row(g, *made[v]), row(g, u, v, x)]
-        res = {"films": sorted(common)}
+        res = {"films": sorted(common), "how": "감독과 배우로"}
+        if not common:  # 감독과 배우 사이가 아니면 함께 출연한 영화를 찾는다
+            first, second = ({v: (u, v, x) for u, v, x in edges(g, p, "ACTED_IN", "out")} for p in P[:2])
+            both = sorted(first.keys() & second.keys())
+            got = [row(g, *m[v]) for v in both for m in (first, second)]
+            res = {"films": [g.nodes[v]["name"] for v in both], "how": "배우로"}
     else:
         node, rel, way = {"awards": ((F or P or [None])[0], "WON_AWARD", "out"),
                           "director_of": ((F or [None])[0], "DIRECTED", "in"),
@@ -182,7 +187,7 @@ def write_by_rule(s: State):
         rest = [r for r in rk if r not in best]
         return text + (f"\n그다음: {', '.join(f'{who(r)} {r["count"]}편' for r in rest)}" if rest else "")
     if it == "pair_films":
-        return f"{ppl[0]}, {ppl[1]} 두 사람이 감독과 배우로 함께한 영화는 그래프에서 {len(res['films'])}편입니다: {titles(res['films'])}."
+        return f"{ppl[0]}, {ppl[1]} 두 사람이 {res['how']} 함께한 영화는 그래프에서 {len(res['films'])}편입니다: {titles(res['films'])}."
     head = {"awards": "수상한 시상식", "director_of": "감독", "cast_of": "출연 배우", "directed_by": "연출작", "acted_by": "출연작"}[it]
     return f"{head}: {titles(res['items']) if it in ('directed_by', 'acted_by') else ', '.join(res['items'])}."
 
