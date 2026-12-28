@@ -18,6 +18,9 @@ from build_graph import build_both, key
 KO = {"DIRECTED": "연출", "ACTED_IN": "출연", "WORKED_WITH": "함께함", "WON_AWARD": "수상"}
 
 
+SHOW_TIES = 5  # 모두 1편으로 같을 때 예로 보여 줄 사람 수
+
+
 class State(TypedDict, total=False):
     question: str
     version: str       # before / after
@@ -126,8 +129,9 @@ def lookup(s: State):
             got = [r for r in es if r["count"] >= s["minimum"]]
         elif es:
             fifth = es[min(4, len(es) - 1)]["count"]
-            got = [r for r in es if r["count"] >= max(fifth, 2)] or es[:5]
-        res = {"ranking": got}
+            got = [r for r in es if r["count"] >= max(fifth, 2)] or es[:SHOW_TIES]
+        # 동점이 많아 일부만 보여 줄 때도 모두 몇 명인지는 잃지 않는다
+        res = {"ranking": got, "tied": sum(r["count"] == es[0]["count"] for r in es) if es else 0}
     elif it == "pair_films":
         # 두 사람을 (감독, 배우)로 바꿔 가며 영화를 거쳐 가는 2홉 길을 찾는다
         common = set()
@@ -165,6 +169,9 @@ def write_by_rule(s: State):
         if s["minimum"]:
             return f"{s['minimum']}편 이상 함께한 사람은 {len(rk)}명입니다: " + ", ".join(f"{who(r)} {r['count']}편" for r in rk) + "."
         best = [r for r in rk if r["count"] == rk[0]["count"]]
+        if res["tied"] > len(best):
+            return (f"가장 많이 함께한 사람을 하나로 고를 수 없습니다. {res['tied']}명이 모두 {best[0]['count']}편으로 같습니다."
+                    f"\n예: {', '.join(map(who, best))} (이름순 {len(best)}명)")
         text = f"가장 많이 함께한 {'콤비는' if it == 'top_pairs' else '사람은'} {', '.join(map(who, best))}이고, {best[0]['count']}편입니다."
         text += "".join(f"\n- {who(r)}: {titles(r['films'])}" for r in best)
         rest = [r for r in rk if r not in best]
